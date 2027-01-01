@@ -1,0 +1,161 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+
+\title{\vspace{-1.6cm}\textbf{Uncertainty-Aware Evidential Reasoning with MLLMs for\\
+Training-Free, Retrieval-Free Image Geo-Localization}\\[2pt]
+\large Master's Thesis Proposal}
+\author{\textless Name\textgreater \quad Supervisor: \textless Name\textgreater \quad CV:HCI, Karlsruhe Institute of Technology}
+\date{\vspace{-0.9cm}}
+
+\begin{document}
+\maketitle
+
+\section{Motivation}
+Multimodal large language models (MLLMs) now localize photographs zero-shot, and a new, stronger
+open model family appears every few months~\cite{qwen25vl,qwen3vl}. Most recent gains on top of an
+MLLM, however, come from fine-tuning~\cite{gre,spotagent} or from retrieval over a geo-tagged gallery
+or the web~\cite{img2loc,g3,geoclip}. Both tie the method to one model or to an external database: a
+fine-tuned checkpoint must be retrained whenever the backbone changes, and retrieval depends on
+gallery coverage and can overlap with test locations. This thesis asks whether a method that uses
+\emph{neither training nor retrieval} can be attached to any MLLM, old or new, and improve that model's
+own zero-shot answer. We call the model's direct latitude/longitude answer the \emph{bare} baseline.
+The requirement is to beat it at \emph{every} distance threshold, not only on average or at a
+single threshold.
+
+\section{Related Work and Gap}
+Reasoning-based methods show that structured inference helps: GeoReasoner~\cite{georeasoner} asks for
+a country and city with reasons, NAVIG~\cite{navig} guides the analysis in natural language, and
+GeoBayes~\cite{geobayes} updates a posterior over place hypotheses clue by clue. GeoBayes releases no
+code and does not specify how predicted place names are converted to coordinates. In our own
+same-ruler evaluation this conversion step alone moves country-level accuracy by up to three points, so
+its reported numbers cannot be reproduced or compared directly. Training-based methods~\cite{gre,spotagent}
+and retrieval-based methods~\cite{img2loc,g3,geoclip} report larger gains but give up model independence.
+Benchmark comparisons are further affected by photographer leakage between training and test
+images~\cite{wow}. What is missing is a reproducible method that is (i)~training-free,
+(ii)~retrieval-free, (iii)~independent of the backbone model, and (iv)~evaluated under a frozen
+dev-to-test protocol, threshold by threshold, against the bare model.
+
+\section{Method}
+\subsection{Hierarchical evidential reasoning}
+Inference proceeds coarse to fine (country $\rightarrow$ city $\rightarrow$ street). At each level the MLLM
+proposes candidate hypotheses, and a posterior over them is updated by three modules.
+\begin{itemize}
+\item \textbf{SL (single-source uncertainty modelling).} Each visual clue is scored $N$ times, giving a
+support rating $c$ and a confidence $\alpha$ per sample. The likelihood
+$W=\exp[\bar\alpha\,\beta\,(\bar c-3)(1-\lambda\sigma_c)]$ uses the centred support weight
+of~\cite{geobayes} but shrinks toward the neutral value $1$ when the samples disagree.
+\item \textbf{DST (evidence fusion).} Likelihoods are combined multiplicatively. When the conflict mass $K$
+between strong, contradictory clues exceeds a threshold, fusion switches to Yager's
+rule~\cite{yager}, which assigns the conflict to ignorance instead of renormalizing it away.
+\item \textbf{POMDP (evidence selection).} The posterior is the belief state, pending verification tasks
+(text, architecture, vegetation, road cues) are actions, and support ratings are observations.
+The next task is chosen either by expected information gain (entropy reduction plus gains in the
+maximum posterior and in the top-two margin, minus a task cost) or with the MLLM itself as the policy.
+\end{itemize}
+A child-to-parent backtracking step and a city--country consistency check reject incompatible
+predictions. The final place name is geocoded with Nominatim (OpenStreetMap).
+
+\subsection{Bare-anchored fusion gate}
+Hierarchical descent improves street-level accuracy but lowers country-level accuracy: within
+large countries it drifts to the wrong city or falls back to a country centroid. The gate therefore
+starts from a ground-truth-free anchor, the medoid of the bare coordinate and five sampled
+coordinates from the same model. It moves away from the anchor only when sources agree. It adopts
+the descent point or a second model's coordinate when that point lies within $\tau$ of the anchor
+(fine refinement). It adopts a city-level answer when two independent sources agree with each other
+and both lie farther than $\tau_x$ from the anchor, and never adopts a country centroid.
+
+\subsection{Evaluation protocol}
+All thresholds are chosen on Im2GPS3K (2{,}997 images~\cite{vo2017}) by grid search, using a
+criterion fixed in advance: maximize the worst per-threshold gain over bare. The selected rule is
+frozen by its sha256 hash and applied once to YFCC4k (4{,}536 images~\cite{vo2017}, primary test) and
+to YFCC26k (the 21{,}423 retrievable images of yfcc25600~\cite{muller2018}, secondary test). We report
+accuracy within 1/25/200/750/2500\,km, counting invalid outputs as misses, with exact McNemar tests
+and bootstrap 95\% confidence intervals.
+
+\section{Preliminary Results}
+\begin{table}[h]
+\centering\small
+\caption{Accuracy (\%) within each distance. Anchor model: Qwen2.5-VL-7B; second model: Qwen2.5-VL-32B.
+Im2GPS3K is the development set (in-sample). ``Descent only'' is the hierarchical reasoning of Sec.~3.1 without the gate.}
+\label{tab:res}
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Method & 1\,km & 25\,km & 200\,km & 750\,km & 2500\,km\\
+\midrule
+Im2GPS3K (dev) & Bare 7B & 4.70 & 31.00 & 49.78 & 68.40 & 81.08\\
+ & Bare 32B & 8.41 & 34.13 & 48.78 & 65.03 & 80.11\\
+ & Ours & \textbf{11.48} & \textbf{36.30} & \textbf{51.05} & \textbf{69.54} & \textbf{82.82}\\
+\midrule
+YFCC4k (test) & Bare 7B & 2.01 & 14.64 & 28.17 & 47.35 & 64.20\\
+ & Bare 32B & 3.51 & 15.37 & 27.07 & 44.33 & 61.90\\
+ & Descent only & \textbf{6.28} & 17.70 & 27.65 & 46.47 & \textbf{68.43}\\
+ & Ours & 6.06 & \textbf{18.78} & \textbf{31.13} & \textbf{50.07} & 68.21\\
+\midrule
+YFCC26k (test) & Bare 7B & 2.74 & 18.07 & 34.20 & 52.64 & 67.55\\
+ & Bare 32B & 4.77 & 20.17 & 33.48 & 51.80 & 68.73\\
+ & Ours & \textbf{7.02} & \textbf{21.39} & \textbf{34.89} & \textbf{54.35} & \textbf{71.56}\\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\end{table}
+
+On the primary test set YFCC4k, the frozen rule improves the bare 7B model by
+$+4.06/+4.14/+2.95/+2.71/+4.01$ points at the five thresholds (all $p<10^{-7}$); on YFCC26k by
+$+4.29/+3.32/+0.69/+1.71/+4.01$ (all $p<10^{-3}$). The gains at 1 and 25\,km come from the descent
+and second-model refinements, and the gains at 200 and 750\,km mainly come from the self-consistency
+anchor. Three limitations remain. First, no single rule is best everywhere: descent alone still leads
+on YFCC4k at 1 and 2500\,km. Second, the fusion gate was designed after diagnosing YFCC26k failures,
+so YFCC4k is the clean test. Third, YFCC4k place names were re-geocoded with the same geocoder as the
+development set; with the original offline geocoder the rule still beats bare at all five
+thresholds. Table~\ref{tab:res} also shows that the larger 32B model is better than 7B at fine scale
+but worse at 750\,km on all three datasets. A larger model is therefore not uniformly better, which
+supports a fusion method that does not depend on a particular model.
+
+\section{Remaining Work and Timeline}
+\begin{itemize}
+\item \textbf{Months 1--2, transfer across the Qwen family.} Apply the frozen rule unchanged with
+Qwen2.5-VL-32B and Qwen3-VL-8B~\cite{qwen3vl} as the anchor model (Qwen3-VL-8B generations are
+running). Success criterion: a significant gain over that model's own bare baseline at four or more
+thresholds and no significant loss at any threshold on YFCC4k.
+\item \textbf{Month 3, ablations.} Remove SL, DST, POMDP and each gate branch in turn; vary $N$ and
+$\tau$.
+\item \textbf{Month 4, robustness.} Photographer-disjoint evaluation~\cite{wow} and an
+out-of-distribution test set.
+\item \textbf{Months 5--6.} Thesis writing.
+\end{itemize}
+
+\section{Risks}
+For models that rarely return invalid coordinates (Qwen2.5-VL-32B: 2 of 21{,}423 on YFCC26k, versus
+514 for 7B), part of the coarse-scale gain may disappear. If the frozen rule does not transfer, it will
+be re-selected on the development set for each model and reported as such. The method needs several
+MLLM calls per image, which increases inference cost, and GPU time on the shared cluster is limited.
+
+\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{qwen25vl} S.~Bai \emph{et al.}, ``Qwen2.5-VL technical report,'' arXiv:2502.13923, 2025.
+\bibitem{qwen3vl} Qwen Team, ``Qwen3-VL technical report,'' arXiv:2511.21631, 2025.
+\bibitem{gre} C.~Wang \emph{et al.}, ``GRE Suite: Geo-localization via fine-tuned VLMs and enhanced reasoning chains,'' arXiv:2505.18700, 2025.
+\bibitem{spotagent} F.~Jia \emph{et al.}, ``SpotAgent: Grounding visual geo-localization in large VLMs through agentic reasoning,'' arXiv:2602.09463, 2026.
+\bibitem{img2loc} Z.~Zhou \emph{et al.}, ``Img2Loc: Revisiting image geolocalization using multi-modality foundation models and retrieval-augmented generation,'' in \emph{Proc. SIGIR}, 2024, pp.~2749--2754.
+\bibitem{g3} P.~Jia \emph{et al.}, ``G3: An effective and adaptive framework for worldwide geolocalization using large multi-modality models,'' in \emph{Proc. NeurIPS}, 2024.
+\bibitem{geoclip} V.~Vivanco~Cepeda, G.~K.~Nayak, and M.~Shah, ``GeoCLIP: Clip-inspired alignment between locations and images for effective worldwide geo-localization,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{georeasoner} L.~Li \emph{et al.}, ``GeoReasoner: Geo-localization with reasoning in street views using a large vision-language model,'' in \emph{Proc. ICML}, 2024.
+\bibitem{navig} Z.~Zhang, R.~Li, T.~Kabir, and J.~Boyd-Graber, ``NAVIG: Natural language-guided analysis with VLMs for image geo-localization,'' arXiv:2502.14638, 2025.
+\bibitem{geobayes} W.~Shi \emph{et al.}, ``GeoBayes: Probabilistic image geo-localization inference via sequential Bayesian updating,'' in \emph{Proc. AAAI}, 2026.
+\bibitem{wow} Y.~Jiang, Y.~Zhang, M.~Li, and Y.~Zhang, ``Where or who? Photographer leakage flips visual geolocation rankings,'' arXiv:2611.38924, 2026.
+\bibitem{yager} R.~R.~Yager, ``On the Dempster-Shafer framework and new combination rules,'' \emph{Information Sciences}, vol.~41, no.~2, pp.~93--137, 1987.
+\bibitem{vo2017} N.~Vo, N.~Jacobs, and J.~Hays, ``Revisiting IM2GPS in the deep learning era,'' in \emph{Proc. ICCV}, 2017, pp.~2621--2630.
+\bibitem{muller2018} E.~M\"uller-Budack, K.~Pustu-Iren, and R.~Ewerth, ``Geolocation estimation of photos using a hierarchical model and scene classification,'' in \emph{Proc. ECCV}, 2018, pp.~563--579.
+\end{thebibliography}
+\end{document}

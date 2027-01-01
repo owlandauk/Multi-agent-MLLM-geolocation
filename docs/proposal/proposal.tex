@@ -1,0 +1,150 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=16mm,bottom=18mm,left=18mm,right=18mm,footskip=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs,xcolor,titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Training-Free Image Geolocation with Evidence Fusion and Selective Verification},
+  pdfsubject={Master's Thesis Proposal, CV:HCI, Karlsruhe Institute of Technology}}
+% Complete these fields before submission.
+\newcommand{\studentname}{\textless Name\textgreater}
+\newcommand{\supervisorname}{\textless Name\textgreater}
+\definecolor{accent}{HTML}{006957}
+\definecolor{ink}{HTML}{172C33}
+\definecolor{muted}{HTML}{445A62}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{7mm}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.55em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\newcommand{\topic}[1]{\textbf{#1}\enspace}
+\newcommand{\topline}[2]{%
+  {\sffamily\small\bfseries\color{accent}#1\hfill\color{muted}#2\par}
+  \vspace{.5pt}{\color{accent}\hrule height .9pt}\vspace{6pt}}
+\newcommand{\refdoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\tabname}[1]{\textcolor{accent}{\sffamily\bfseries Table #1.}\enspace}
+\newcommand{\fusion}[1]{\textcolor{accent}{\textbf{#1}}}
+\raggedbottom
+
+\begin{document}
+\twocolumn[%
+\topline{MASTER'S THESIS PROPOSAL}{CV:HCI \enspace / \enspace Karlsruhe Institute of Technology}
+{\centering\sffamily\bfseries\fontsize{19}{22}\selectfont\color{ink}
+Training-Free Image Geolocation with\\
+Evidence Fusion and Selective Verification\par}
+{\centering\sffamily\color{muted}\studentname\qquad Supervisor\enspace \supervisorname\par}
+\vspace{5pt}]
+
+\section{Motivation and research questions}
+Image geolocation with multimodal large language models (MLLMs) involves two costs. Fine-tuning requires labelled photographs and compute, a cost that can recur when the backbone changes. At inference time, querying a larger model for every image adds a recurring cost.
+
+How much can we gain from a small model we already have? On YFCC4k, a single prediction from Qwen2.5-VL-7B falls within 1\,km of the true location for 2.01\% of images. Taking the medoid of six coordinates raises this to just 2.12\%. Asking the same frozen model for place names and a hierarchical estimate, then combining the evidence, raises accuracy to 6.19\%. At 750\,km, however, the six-coordinate medoid still wins.
+
+This thesis investigates when a different question to the same model is worth more than another coordinate sample, and when a second model can resolve the remaining uncertainty.
+
+\topic{RQ1.} Can a frozen 7B model improve on its own direct prediction and coordinate consensus at all five distance thresholds under a fixed inference budget?
+
+\topic{RQ2.} When does adding a second model improve regional accuracy, and can a planner identify which images benefit from an expensive verification call?
+
+\section{Related work and research gap}
+NAVIG guides the analysis of visual clues through language~\cite{navig}. GeoBayes updates a distribution over locations as evidence arrives~\cite{geobayes}. FrugalGPT allocates queries across models of different costs~\cite{cascade}. For image geolocation, the value of a query also depends on the distance threshold and on whether the models share the same error.
+
+Consider a photograph of a railway station. Two models may read the same destination on a departure board and agree on the wrong city. Reading the station name on the platform could reveal an entirely new location. Once the city is known, a nearby street sign might improve the estimate by only a few kilometres, yet make the difference at the 1\,km threshold.
+
+\topic{Working hypothesis.} Place names and hierarchical reasoning should help most at short distances. When several regions remain plausible, sampling a second model may reveal a candidate that repeated queries to the first model miss.
+
+\newpage
+\section{Proposed method}
+\topic{Single-model fusion.} Qwen2.5-VL-7B~\cite{q25} produces one greedy coordinate and five sampled coordinates. The medoid is the valid point with the smallest total distance to the other valid points. I compare it with geocoded place names from the same model and selectively request a country-to-street estimate. The system returns one coordinate per image for all five radii.
+
+\topic{Cross-model extension.} I replace three of the six coordinates with samples from Qwen3-VL-8B~\cite{q3}. The 7B model still supplies the place names and hierarchical estimate. An optional third stage requests a coordinate from Qwen2.5-VL-32B. All models remain frozen. I use no supervised router, image retrieval or web search.
+
+\topic{Subjective logic (SL).} For each candidate and radius, I will represent support, opposition and uncertainty as a subjective opinion~\cite{sl}. Six nearby samples from one model may repeat the same mistake. I will test whether discounting repeated evidence preserves uncertainty when the sources are correlated.
+
+\topic{Dempster--Shafer theory (DST).} Two models can agree within 750\,km but disagree within 25\,km. I will apply Yager's rule at each radius, assigning conflicting mass to the full set of possible locations~\cite{yager}. I will compare this with weighted voting and vary SL and DST independently on the same responses.
+
+\topic{Expected correction gain.} The current router uses spatial agreement and an estimate of the benefit of verification. Let \(h_r(y)\) indicate a hit within radius \(r\) for estimate \(y\). Given belief \(b\) and a possible revision \(y'\), the target gain of query \(a\) is
+\[
+ G(b,a)=\frac{1}{5}\sum_{r\in R}\mathrm{E}\!\left[h_r(y')-h_r(y)\mid b,a\right].
+\]
+Table~1 lists the radii in \(R\). Each correction adds one hit and each newly introduced error removes one. At inference, the belief over locations supplies a proxy for the unknown truth.
+
+\topic{Sequential verification.} I model the optional 7B and 32B queries as a finite-horizon partially observable Markov decision process (POMDP)~\cite{pomdp}. The hidden state includes the location and possible responses. A Bellman backup values a 7B query by how its answer affects the later choice to stop or call the 32B verifier. The planner can accept new locations. It estimates response probabilities from other datasets and updates them using budgeted queries without ground truth.
+
+\twocolumn[%
+\topline{TRAINING-FREE IMAGE GEOLOCATION}{CV:HCI \enspace / \enspace Master's thesis proposal}
+\section{Evaluation and preliminary results}
+{\small
+\tabname{1}\textbf{Accuracy within each radius (\%) in offline replay.} Direct predictions use one coordinate. The 7B and 8B medoids use six and five coordinates, respectively. Both fusion variants omit the 32B verifier. The mean gives equal weight to all five radii. Bold marks the best value in each column for each dataset.\par}
+\vspace{4pt}
+{\centering\small
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Dataset (images) & Method & 1\,km & 25\,km & 200\,km & 750\,km & 2,500\,km & Mean\\
+\midrule
+Im2GPS3k (2,997) & 7B direct & 4.70 & 31.00 & 49.78 & 68.40 & 81.08 & 46.99\\
+ & 7B medoid & 4.87 & 30.66 & 50.18 & 69.10 & 82.15 & 47.39\\
+ & \fusion{7B fusion} & \textbf{11.68} & 36.40 & 50.78 & 69.80 & 83.02 & 50.34\\
+ & 8B direct & 8.17 & 31.06 & 46.88 & 66.17 & 81.28 & 46.71\\
+ & 8B medoid & 8.17 & 30.53 & 47.05 & 67.93 & 82.45 & 47.23\\
+ & \fusion{7B + 8B fusion} & 11.67 & \textbf{36.53} & \textbf{51.33} & \textbf{70.65} & \textbf{84.12} & \textbf{50.86}\\
+\midrule
+YFCC4k (4,536) & 7B direct & 2.01 & 14.64 & 28.17 & 47.35 & 64.20 & 31.27\\
+ & 7B medoid & 2.12 & 15.92 & 31.99 & 51.90 & 68.39 & 34.06\\
+ & \fusion{7B fusion} & 6.19 & 18.98 & 31.64 & 51.30 & 69.27 & 35.48\\
+ & 8B direct & 3.75 & 15.87 & 30.09 & 49.98 & 68.58 & 33.66\\
+ & 8B medoid & 3.66 & 15.92 & 30.97 & 51.54 & 70.46 & 34.51\\
+ & \fusion{7B + 8B fusion} & \textbf{6.27} & \textbf{19.49} & \textbf{32.84} & \textbf{52.92} & \textbf{71.54} & \textbf{36.61}\\
+\midrule
+YFCC26k (21,423) & 7B direct & 2.74 & 18.07 & 34.20 & 52.64 & 67.55 & 35.04\\
+ & 7B medoid & 2.65 & 18.12 & 34.70 & 54.18 & 70.43 & 36.01\\
+ & \fusion{7B fusion} & 6.88 & 21.29 & 34.78 & 54.25 & 71.67 & 37.78\\
+ & 8B direct & 4.32 & 18.44 & 32.37 & 52.83 & 70.38 & 35.67\\
+ & 8B medoid & 4.56 & 18.96 & 33.85 & 54.77 & 72.39 & 36.91\\
+ & \fusion{7B + 8B fusion} & \textbf{6.98} & \textbf{22.14} & \textbf{36.25} & \textbf{56.41} & \textbf{73.76} & \textbf{39.11}\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{5pt}]
+
+\topic{Single-model results.} Across the three benchmarks~\cite{vo,muller}, 7B fusion outperformed both direct baselines at every radius. Relative to the 7B medoid, it gained 4.08--6.81 percentage points at 1\,km and 3.06--5.74 at 25\,km. It lost 0.35 and 0.60 points on YFCC4k at 200 and 750\,km, respectively. These two losses motivate the regional fusion experiments.
+
+\topic{Adding 8B.} Replacing three 7B samples with 8B samples raised 750\,km accuracy by 0.84, 1.62 and 2.15 points on Im2GPS3k, YFCC4k and YFCC26k, respectively. The mixed system beat the 8B medoid in all 15 comparisons, with gains from 1.08 to 6.00 points. I averaged over all ten ways to select three of five cached 8B samples.
+
+\topic{Adding 32B.} Selective verification raised mean accuracy by a further 0.46, 0.24 and 0.34 points. The router used 486, 1,039 and 5,758 verifier calls, about 55\% below the earlier 32B budgets. These counts exclude the cost of the smaller models.
+
+\topic{Scope.} I counted invalid predictions as misses and calculated gains before rounding. All three datasets informed development. These exploratory comparisons use different amounts of compute.
+
+\newpage
+\topic{Planning.} On YFCC26k, calibration reduced the Brier score for predicting whether the system would accept a new 32B location from 0.1184 to 0.0893. At equal call budgets, Bellman planning gained 0.007--0.023 points over one-step selection. All three 95\% intervals from 4,000 paired bootstrap draws by photographer included zero.
+
+\section{Work plan and timeline}
+\topic{Months 1--2.} Hold out images by photographer. Compare fusion and sampling at equal GPU time.
+
+\topic{Months 3--4.} Ablate SL, DST and planning. Freeze the method and test it on the held-out images.
+
+\topic{Months 5--6.} Analyse costs and errors, release the scripts and complete the thesis.
+
+\begingroup
+\fontsize{8}{9}\selectfont
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{navig} Z. Zhang et al. NAVIG. \arxivref{2502.14638}, 2025.
+\bibitem{geobayes} W. Shi et al. \refdoi{10.1609/aaai.v40i11.37855}{GeoBayes.} AAAI, 2026.
+\bibitem{cascade} L. Chen, M. Zaharia and J. Zou. FrugalGPT. \arxivref{2305.05176}, 2023.
+\bibitem{q25} S. Bai et al. Qwen2.5-VL technical report. \arxivref{2502.13923}, 2025.
+\bibitem{q3} Qwen Team. Qwen3-VL technical report. \arxivref{2511.21631}, 2025.
+\bibitem{sl} A. J{\o}sang. \emph{Subjective Logic.} Springer, 2016.
+\bibitem{yager} R. R. Yager. \refdoi{10.1016/0020-0255(87)90007-7}{On the Dempster--Shafer framework and new combination rules.} \emph{Information Sciences}, 1987.
+\bibitem{pomdp} L. P. Kaelbling et al. \refdoi{10.1016/S0004-3702(98)00023-X}{Planning and acting in partially observable stochastic domains.} \emph{Artif. Intell.}, 1998.
+\bibitem{vo} N. Vo et al. \refdoi{10.1109/ICCV.2017.286}{Revisiting IM2GPS in the deep learning era.} ICCV, 2017.
+\bibitem{muller} E. M\"uller-Budack et al. \refdoi{10.1007/978-3-030-01258-8_35}{Geolocation estimation of photos using a hierarchical model and scene classification.} ECCV, 2018.
+\end{thebibliography}
+\endgroup
+\end{document}
