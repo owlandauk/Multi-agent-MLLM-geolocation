@@ -1,0 +1,20 @@
+im2gps3k commit swaps [  3.29 101.96] WTL [12, 2, 34] net [-0.71 -0.52  1.04 -0.83 -0.77] CI [-13.8   9.3] nphot 39
+im2gps3k flexOnly swaps [  0.   101.88] WTL [6, 6, 36] net [-0.71 -1.5   0.06 -0.15 -0.75] CI [-14.8   7.6] nphot 39
+im2gps3k commitReply swaps [3.29 0.  ] WTL [48, 0, 0] net [ 0.    1.    1.   -0.67  0.  ] CI [-2.  6.] nphot 2
+im2gps3k adv swaps [5.92 0.54] WTL [20, 27, 1] net [ 0.    0.33  0.44 -0.02 -0.02] CI [-0.   2.1] nphot 4
+im2gps3k myopic swaps [6.54 1.5 ] WTL [48, 0, 0] net [-0.06  1.    1.06 -0.02  0.06] CI [-0.1  6.2] nphot 6
+yfcc4k commit swaps [ 17.96 463.33] WTL [14, 3, 31] net [-1.25 -2.19 -6.5  -8.08 14.17] CI [-32.  24.] nphot 168
+yfcc4k flexOnly swaps [  0.   465.88] WTL [9, 4, 35] net [-0.77 -1.6  -7.4  -8.96 13.67] CI [-33.1  22.4] nphot 163
+yfcc4k commitReply swaps [17.96  6.58] WTL [44, 3, 1] net [0.15 0.02 1.04 0.83 0.4 ] CI [-0.4  7.2] nphot 30
+yfcc4k adv swaps [77.42 39.29] WTL [26, 14, 8] net [ 0.46  1.31  0.21 -0.69 -0.08] CI [-11.4  14.9] nphot 65
+yfcc4k myopic swaps [54.   27.92] WTL [47, 1, 0] net [ 0.88 -0.56  1.23  0.15  2.4 ] CI [-3.8 12. ] nphot 52
+disjoint commit swaps [8.   0.12] WTL [48, 0, 0] net [0. 1. 1. 1. 1.] CI [ 0. 11.] nphot 3
+disjoint flexOnly swaps [0.   0.12] WTL [0, 48, 0] net [0. 0. 0. 0. 0.] CI [0. 0.] nphot 0
+disjoint commitReply swaps [8. 0.] WTL [48, 0, 0] net [0. 1. 1. 1. 1.] CI [ 0. 11.] nphot 3
+disjoint adv swaps [8.12 0.08] WTL [48, 0, 0] net [0.   1.   1.   1.   0.98] CI [-0. 11.] nphot 6
+disjoint myopic swaps [8.   1.92] WTL [48, 0, 0] net [0.   1.   1.   1.   0.96] CI [ 0.  10.9] nphot 2
+complete commit swaps [50.79  6.96] WTL [4, 0, 44] net [ 0.02 -1.19 -2.08  0.1  -0.25] CI [-12.6   2.7] nphot 14
+complete flexOnly swaps [0.   6.96] WTL [1, 38, 9] net [ 0.   -0.27 -0.17  0.02 -0.04] CI [-1. -0.] nphot 8
+complete commitReply swaps [50.79  0.  ] WTL [4, 0, 44] net [ 0.02 -0.92 -1.92  0.08 -0.21] CI [-12.1   3.1] nphot 6
+complete adv swaps [51.75  2.  ] WTL [8, 22, 18] net [ 0.02 -0.9  -0.83  1.1   0.71] CI [-10.3   9.3] nphot 8
+complete myopic swaps [61.62 17.17] WTL [48, 0, 0] net [1.06 0.02 2.83 5.15 5.08] CI [ 0.9 30.5] nphot 24
