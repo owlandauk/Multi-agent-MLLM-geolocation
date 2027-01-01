@@ -1,0 +1,80 @@
+{
+  "n": 21423,
+  "inputs": {
+    "bare": {
+      "path": "/srv/geo/experiments/yfcc26k_bare_baselines_20261202/yfcc26k_bare_qwen25vl7b_t0_full.json",
+      "sha256": "c2ef47e22e9c11aad5cdf5e4e5160a1800f993eb141d45253110b4ab3e422bb1"
+    },
+    "greedy": {
+      "path": "/srv/geo/experiments/yfcc26k_img3k_best_gates_20261203/yfcc26k_georeasoner_greedy_mapped.json",
+      "sha256": "5026d78d32d3a4edac5221f8e767409398f21ca0f8531d00243d1c816a1263d2"
+    },
+    "n5": {
+      "path": "/srv/geo/experiments/yfcc26k_img3k_best_gates_20261203/yfcc26k_georeasoner_sampleN5_mapped.json",
+      "sha256": "4b97a8f68eb32a903126d3cb1d18e23d782219f54b64d807ae38a043afc0ca4f"
+    },
+    "pipeline": {
+      "path": "/srv/geo/geo_v6b_ab60261/geo_pipeline/results/v6b_26k_FULL.json",
+      "sha256": "14e9f987f05feaf1cf4befea33e6da199f1cbce4c80ae125eae66440299014ec"
+    },
+    "coord_n5": {
+      "path": "/srv/geo/experiments/navig7b_sampleN5_20261208/yfcc26k_navig7b_n5.json",
+      "sha256": "7fccdaa099caa61a64771e8120befb62999ded05f8ba153881cdda25691012ee"
+    },
+    "b32": {
+      "path": "/srv/geo/experiments/yfcc26k_bare_baselines_20261202/yfcc26k_bare_qwen25vl32b_bf16_t0_full.json",
+      "sha256": "c32cb393f5dc196363e0c09e90499b2f5022260c10fa428113caffc43650194c"
+    }
+  },
+  "lazy_v3": {
+    "full": {
+      "acc": [
+        7.02049,
+        21.3929,
+        34.88774,
+        54.3528,
+        71.55861
+      ],
+      "delta": [
+        0.15404,
+        0.34542,
+        0.84022,
+        0.46212,
+        0.12603
+      ],
+      "fixes": [
+        119,
+        198,
+        315,
+        218,
+        186
+      ],
+      "breaks": [
+        86,
+        124,
+        135,
+        119,
+        159
+      ],
+      "p": [
+        0.025179671788874706,
+        4.4112155619678365e-05,
+        1.1822733820209005e-17,
+        7.62182387987088e-08,
+        0.16147833349675408
+      ]
+    },
+    "no32": [
+      6.86645,
+      21.04747,
+      34.04752,
+      53.89068,
+      71.43257
+    ],
+    "exact_calls": 14494,
+    "saved": 6929,
+    "refinements": 5395,
+    "far": 788
+  },
+  "policy_sha256": "59fe60e90a581d075b2e1b78ddb4a50d455a88ff90d97ebb510edb37da4183d2"
+}

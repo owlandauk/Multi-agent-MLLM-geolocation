@@ -1,0 +1,50 @@
+{
+  "policy": {
+    "V": {
+      "radius": 1000,
+      "primary": "named_first_50"
+    },
+    "X": {
+      "radius": 1000,
+      "primary": "dispersed_50"
+    }
+  },
+  "source": "4c5c417ac7ddd1c34e3a6699cd27fde0013a256df649d9b8b91c4d800d28e450",
+  "gate": "b461f29cf9ac833cffaec2044b47f70b3ff6b130f0f406962aa9b5f1dc335ec2",
+  "dev": {
+    "bare": {
+      "path": "/srv/geo/experiments/im2gps3k_navig7b_dev_20261208/im2gps3k_bare_navig_qwen25vl7b_t0.json",
+      "sha256": "a7abe0af5b7f5394437a8309eb12e9931fe6f4b41da5ffd572b3f0894d082e5f"
+    },
+    "greedy": {
+      "path": "/srv/geo/geo_v6b_ab60261/geo_pipeline/results/bare_qwen25vl7b_im2gps3k_v2.json",
+      "sha256": "aa0891b5b20b664d04f5a33ed2d2c4cbe783a705573048b57a23ea67dcceb597"
+    },
+    "n5": {
+      "path": "/srv/geo/geo_v6b_ab60261/geo_pipeline/results/bare_qwen25vl7b_im2gps3k_sampleN5.json",
+      "sha256": "2a59b3b936c2f0b6efab6757f3952ed05b0e0bee3805a2bd3c7cdaf80a950f00"
+    },
+    "pipeline": {
+      "path": "/srv/geo/geo_v6b_ab60261/geo_pipeline/results/pipeline_qwen25vl7b_im2gps3k.json",
+      "sha256": "050912724c42fdf16c182a552a236e0a2c8a9abd7bb5e71732dafb28b81ac110"
+    },
+    "coord_n5": {
+      "path": "/srv/geo/experiments/navig7b_sampleN5_20261208/im2gps3k_navig7b_n5.json",
+      "sha256": "6a8f6a9080147a1345f90ea1f20c274a0f01b53463b3b2de835baa8258c11a79"
+    },
+    "b32": {
+      "path": "/srv/geo/experiments/im2gps3k_navig32b_dev_20261208/im2gps3k_bare_navig_qwen25vl32b_bf16_t0.json",
+      "sha256": "35e4d70f3cc9a3e6876db91db5554b555e681795f3f0167f05ab1892a8736827"
+    },
+    "direct": {
+      "path": "qwen3vl8b_20261220/im2gps3k_navig_q3vl8b_n5.json",
+      "sha256": "19321fd8d1fc4ae729ed619fd7daa16df17733f3763f5f6fe3bbc0c5948ee97c"
+    },
+    "names": {
+      "path": "qwen3vl8b_20261220/im2gps3k_georeasoner_greedy_raw.json",
+      "sha256": "2b470acbca2c7b42cc676b93b85f86469d1388dbf9ace387d479d4b0eb85b536"
+    }
+  },
+  "metric": "mean accuracy at 1/25/200/750/2500 km",
+  "seed": 26012026
+}

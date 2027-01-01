@@ -1,0 +1,14 @@
+{
+  "source": "1d99a833b7ff04d149c7d3950f1ae3d3815ee1bc338b24dea5fa36dd4a242d89",
+  "deps": "705725d00e2b4be9cb367283e03485d1758341a5435efcfc0a3161ad6e162c29:b461f29cf9ac833cffaec2044b47f70b3ff6b130f0f406962aa9b5f1dc335ec2:9930c037e850f580456166e8c790743afac1046b9a66b453559cf1af76e704c3",
+  "chosen": {
+    "area": "area_any",
+    "localV": "localV_any_200",
+    "localM": "localM_any_200",
+    "localX": "localX_any_200",
+    "geo": "geo_any_750_1",
+    "anchor": "anchor_plusG_25_city",
+    "overall": "anchor_plusG_25_city",
+    "stable": "localX_any_25"
+  }
+}

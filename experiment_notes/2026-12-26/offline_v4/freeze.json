@@ -1,0 +1,46 @@
+{
+  "code": "705725d00e2b4be9cb367283e03485d1758341a5435efcfc0a3161ad6e162c29:b461f29cf9ac833cffaec2044b47f70b3ff6b130f0f406962aa9b5f1dc335ec2:9930c037e850f580456166e8c790743afac1046b9a66b453559cf1af76e704c3",
+  "inputs": {
+    "im2gps3k": {
+      "bare": "a7abe0af5b7f5394437a8309eb12e9931fe6f4b41da5ffd572b3f0894d082e5f",
+      "greedy": "aa0891b5b20b664d04f5a33ed2d2c4cbe783a705573048b57a23ea67dcceb597",
+      "n5": "2a59b3b936c2f0b6efab6757f3952ed05b0e0bee3805a2bd3c7cdaf80a950f00",
+      "pipeline": "050912724c42fdf16c182a552a236e0a2c8a9abd7bb5e71732dafb28b81ac110",
+      "coord_n5": "6a8f6a9080147a1345f90ea1f20c274a0f01b53463b3b2de835baa8258c11a79",
+      "b32": "35e4d70f3cc9a3e6876db91db5554b555e681795f3f0167f05ab1892a8736827",
+      "q5": "19321fd8d1fc4ae729ed619fd7daa16df17733f3763f5f6fe3bbc0c5948ee97c",
+      "qg": "2b470acbca2c7b42cc676b93b85f86469d1388dbf9ace387d479d4b0eb85b536"
+    },
+    "yfcc4k": {
+      "bare": "1e586c35f231045f57bf7f14440ae4d8b442e1028d32979a5b2ec6348d4acce2",
+      "greedy": "717a475be9335c178f700ef2a79e7f5d4fdbf11733400ea20efad57dca222c95",
+      "n5": "9cc376bde7dd981192b467366fe0fd5e80c732564e46f27588a1f31a6467d344",
+      "pipeline": "f5ea56e8579c6a66c6c8da869ec27cdc189485993f63db80406dddc9144c6836",
+      "coord_n5": "1e529b89863ebafbafc67d832ca45827a112a700595c6a7363f377261010b671",
+      "b32": "d80224f5d33e54c3841854958f5b5db8cd982fef6062d54d765004a6cd10a4a6",
+      "q5": "29e1ed77e9a3dccea429db7a80e2c65eb5174c374e836328588ae6141512fe05",
+      "qg": "4a15c1fd140d9d44d252cabd4752eecfe5930d59849b2974373595e56676a60b"
+    },
+    "yfcc26k": {
+      "bare": "c2ef47e22e9c11aad5cdf5e4e5160a1800f993eb141d45253110b4ab3e422bb1",
+      "greedy": "5026d78d32d3a4edac5221f8e767409398f21ca0f8531d00243d1c816a1263d2",
+      "n5": "4b97a8f68eb32a903126d3cb1d18e23d782219f54b64d807ae38a043afc0ca4f",
+      "pipeline": "14e9f987f05feaf1cf4befea33e6da199f1cbce4c80ae125eae66440299014ec",
+      "coord_n5": "7fccdaa099caa61a64771e8120befb62999ded05f8ba153881cdda25691012ee",
+      "b32": "c32cb393f5dc196363e0c09e90499b2f5022260c10fa428113caffc43650194c"
+    }
+  },
+  "seed": 261226,
+  "selection": "maximize worst dev net hits, then sum, 5-fold photographer OOF for learned models",
+  "selected": {
+    "scale": "S_city_999",
+    "refine": "Fine_999",
+    "EG_V": "EG_V_full",
+    "EG_X": "EG_X_full",
+    "post": "post_0.25_2_0.03",
+    "plus_rule": "Q_Mix_city_fine",
+    "plus_EG_V": "Q_EG_V_full",
+    "plus_EG_X": "Q_EG_X_full",
+    "plus_post": "Q_post_0.25_4_0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "code": "cc74d41ff6e41bafe95b35c0be94925f9e23864c5f2705555fc7d3cf2df29d35",
+  "source": "705725d00e2b4be9cb367283e03485d1758341a5435efcfc0a3161ad6e162c29:b461f29cf9ac833cffaec2044b47f70b3ff6b130f0f406962aa9b5f1dc335ec2:9930c037e850f580456166e8c790743afac1046b9a66b453559cf1af76e704c3",
+  "prior": "54c92c63fb26f8e11f594e1fef14f9f7417695755b2eb40a19ffcce20f5e07f6",
+  "choices": {
+    "same": {
+      "scale": "far2500",
+      "X": "X_stop_0.01",
+      "V": "V_net90"
+    },
+    "expanded": {
+      "scale": "veto7500",
+      "X": "X_stop_0.001",
+      "V": "V_net90",
+      "Q": "Q_net50"
+    }
+  }
+}
