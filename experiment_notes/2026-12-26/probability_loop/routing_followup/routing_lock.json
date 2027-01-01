@@ -1,0 +1,10 @@
+{
+  "preceding_lock": "adbda66fda9042a0fb802fcdf70ad3f5bebecd9603e4637cdc167c4e5b1242d1",
+  "code": "a1ec6d2be180006ce98a93fe44d4cb91fc8758dfad5f835aa033e5b64944bfff",
+  "main": "local, top 50%, vs exact uniform allocation of the same number of hierarchy calls",
+  "secondary": "75%, vs always and never. Direct and V3 are unmatched-budget reference points.",
+  "limitations": "All archives were examined earlier. This is exploratory. The ranking is fixed before scoring.",
+  "score": "Half of the mean kernel support at 25 and 200km from six direct outputs, summed across radii.",
+  "action": "7B hierarchy. Inputs before routing are six direct outputs and one greedy name.",
+  "seed": 20261227
+}

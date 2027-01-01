@@ -1,0 +1,9 @@
+{
+  "code": "c6e50290c76393d3dff3cdfa3d5418eaacbf535b97f57d764f903b65dbcca562",
+  "lazy": "e6db731a4fde3787e79352818eb9ff8dbed7df8d172465c38d2706857ecb8a65",
+  "parent": "522f1eab508f0ebba7e457dfd0dc9a27a85db4cdaa19bb03d2d8595fa3e23f29",
+  "motivation": "90% post-hoc V budget needed more X than lazy V3. Re-use V3 eligibility before expansion.",
+  "primary": "v3_90_fixed. Only use additional names if they were eligible under V3 at the original anchor.",
+  "secondary": "100%, supported street early stop, allowing new name eligibility after re-anchoring.",
+  "scope": "Previously inspected archives, no unseen test. N means a block of five calls."
+}

@@ -1,0 +1,10 @@
+{
+  "code": "d77b989e19a637d9bd9dbcb02db393e468f93729a38414411537fcd8b96386e3",
+  "previous": "adbda66fda9042a0fb802fcdf70ad3f5bebecd9603e4637cdc167c4e5b1242d1",
+  "parent": "a1ec6d2be180006ce98a93fe44d4cb91fc8758dfad5f835aa033e5b64944bfff",
+  "inference": "8f48493bb826e8298729c11311c7498bdf56e824066d38fced884bd0d3257d09",
+  "main": "V3 plus V for tighter half, X for everyone. Compare uniform half at fixed X.",
+  "secondary": "V and X complementary, V for tight half and X otherwise. Compare matched random branch counts.",
+  "exploratory": "Rank selected after separate no-X experiment. Also report two later post-hoc V3 alternatives.",
+  "cost": "All use six direct outputs, greedy place name & five extra names. Branch counts, no GPU timings."
+}

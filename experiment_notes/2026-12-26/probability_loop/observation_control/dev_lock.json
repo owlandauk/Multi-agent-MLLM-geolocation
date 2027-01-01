@@ -1,0 +1,48 @@
+{
+  "observation": {
+    "model": "loo_uniform",
+    "channel": "echo",
+    "mix": 0.75,
+    "ablation": "full",
+    "vk": "none",
+    "xk": "none",
+    "wv": 0.0,
+    "wx": 0.0,
+    "feedback": "full",
+    "protect": true
+  },
+  "policy": {
+    "ablation": "full",
+    "channel": "echo",
+    "feedback": "full",
+    "mix": 0.75,
+    "model": "loo_uniform",
+    "protect": true,
+    "vk": "ignorance",
+    "wv": 0.2,
+    "wx": 0.0,
+    "xk": "none"
+  },
+  "quotas": {
+    "im2gps3k": [
+      2697,
+      1079
+    ],
+    "yfcc4k": [
+      4082,
+      2308
+    ],
+    "yfcc26k": [
+      19281,
+      12796
+    ]
+  },
+  "scope": "Dev-only selection for this new suite. Historical archive exposure.",
+  "hashes": {
+    "model.py": "0d4cc78ef146f45da76e72b3ffe5f41af56eb4f14b6489f2dfe4cca5e4656b09",
+    "experiment.py": "d3329eaee4e46640391b23af2d6b2dc35f44a8e7551b88c6aa1b1c65f35dc6fd",
+    "bank.py": "6e975a93bbcd4859962d2335748e1052ae9025ebc7ca0e6ffce3de750167ec05",
+    "dev_observation.csv": "c5e6352deb32c415b35a590779f3de1469e6ec403c81cdb25c616b0b12d77439",
+    "dev_routing.csv": "2505413ae258be899815028ab07fe27de7b4c0436fb07f229aed03ee83e3d1c9"
+  }
+}

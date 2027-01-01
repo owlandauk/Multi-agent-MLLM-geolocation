@@ -1,0 +1,24 @@
+{
+  "primary": [
+    "multi",
+    0.95,
+    0.95
+  ],
+  "secondary": [
+    "multi",
+    0.9,
+    0.95
+  ],
+  "seed": 20261228,
+  "rule": "Select a high worst-radius margin with both branches reduced and explicit second-stage pruning. Im2GPS3K only.",
+  "scope": "Earlier studies saw all benchmarks. Conditional on the fixed re-anchoring/redirect rule. Exploratory.",
+  "hashes": {
+    "evidential_control/policy.py": "8eeb9f4b5783fb0b37d7eee102b9c8e34fe82711068a5c1e24a529d4f51ecd41",
+    "evidential_control/evaluate.py": "8be1543ee48b6d3a263e539e627277460fb6cfac997615f39853a4997c485c28",
+    "evidential_control/replay_control.py": "81d704580395809ec6ef8da0348ae6a522ab3e4aa8c6d482621ead8935879494",
+    "evidential_control/dev.csv": "90dd9b0cf6ae65a39f07f10249cb814ebb2a7be8b8c1324d8bebbf9af4a8e9d7",
+    "routing_followup/staged.py": "c6e50290c76393d3dff3cdfa3d5418eaacbf535b97f57d764f903b65dbcca562",
+    "routing_followup/lazy.py": "e6db731a4fde3787e79352818eb9ff8dbed7df8d172465c38d2706857ecb8a65",
+    "locked.json": "adbda66fda9042a0fb802fcdf70ad3f5bebecd9603e4637cdc167c4e5b1242d1"
+  }
+}

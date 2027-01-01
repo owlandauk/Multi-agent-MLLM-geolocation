@@ -1,0 +1,9 @@
+{
+ "code": "f3e5add6301fb51ef561e333f7dceba088f6e701b4ed24add0470161794260a1",
+ "earlier": "adbda66fda9042a0fb802fcdf70ad3f5bebecd9603e4637cdc167c4e5b1242d1",
+ "choices": {
+  "solo": "solo_previous_2500",
+  "multi": "multi_previous_supported"
+ },
+ "status": "after seeing three earlier rounds and previous, no independent test claim"
+}

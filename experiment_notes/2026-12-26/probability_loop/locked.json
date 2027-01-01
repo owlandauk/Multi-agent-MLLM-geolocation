@@ -1,0 +1,33 @@
+{
+ "tracks": {
+  "solo7": "same_7_sl_step4",
+  "v3_inputs": "same_X_soft_sl",
+  "mixed_no32": "mix_7_global_soft_0",
+  "mixed_full": "mix_X_sl_step1"
+ },
+ "primary": "solo7 vs V3; secondary solo7 vs 7B_direct and 7B_gate",
+ "other": "No target-side selection. Compare each fixed track to V3 and the matched parent.",
+ "selection": "Exploratory; after three Im2GPS3K rounds, before applying this new suite on YFCC.",
+ "seed": 20261227,
+ "inputs": {
+  "replay.json.gz": "5e751c34ebf28d16b537eaef1a44f1d1979b56d341fcc9656412a060cfaa1ba8",
+  "extra_t0.gz": "a6fabb67099a58d36fa6b47ad5bf942bc3c790ee657d32bbdb895ca13fd17465",
+  "hypotheses.gz": "59ded2c440939e2fd3b588838a440241b75187d33ae530105781d73e8b638b49",
+  "author.gz": "05ad6335f39d62eb9af5c5bebaf70ba2026fc91e2eb2c961f94ad77a15766375"
+ },
+ "code": {
+  "round3.py": "5c795a4edb80217ee2882a604c0bf1b5224ae6e3c5405c5961cebe47e243e7c9",
+  "sequential.py": "b25229e1acbed40471ce9f27393bf8929cdd030976ed2a6263591267fc088c7c",
+  "evaluate_loop.py": "b6d53436ba654d9e65e45341d42ca10d617de7cbc18f3e94b16849f1e27c7cd7",
+  "fusion.py": "ae4e6e7bfd996ccf026b1c6f5f11841cee78006f9e7f37881000820bdc3cf399",
+  "certify.py": "f578f4827075f031e59c3d60752a305cdb606c5f46ddba21d84829d9a4a6ac54",
+  "evidence.py": "9755f81713ba27ff53d8f48e3952f0f22d694d5de0f6a6b9aa3146d923819cbf"
+ },
+ "old": "705725d00e2b4be9cb367283e03485d1758341a5435efcfc0a3161ad6e162c29:b461f29cf9ac833cffaec2044b47f70b3ff6b130f0f406962aa9b5f1dc335ec2:9930c037e850f580456166e8c790743afac1046b9a66b453559cf1af76e704c3",
+ "dev": {
+  "round1_dev.json": "eb4649aebceebe4a60c9349859be6ac0c31fb6033327500a777a7c4c4366068c",
+  "round2_dev.json": "906b4596119b28f80fc0c01319c696c2e3b3490988604127941cdfd0c134942a",
+  "round3_dev.json": "03517cb85d7e254bfff8408fbcd930d69b72bf5402db5a77991e0f5d5ab7d4d7",
+  "sequential_dev.json": "ce4a996013171326bfe373616ef1d9a4c50032e70aff9c9f4744f3c5559fd29b"
+ }
+}

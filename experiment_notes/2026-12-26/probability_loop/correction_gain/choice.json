@@ -1,0 +1,40 @@
+{
+ "options": {
+  "sl": true,
+  "dst": true,
+  "plan": true,
+  "graph": false,
+  "strength": 0.5,
+  "mix": 0.0,
+  "harm": 2.0,
+  "protect": true,
+  "ignorance": 0.0,
+  "lookahead": true,
+  "update": true
+ },
+ "development": {
+  "net": [
+   -11,
+   12,
+   16,
+   10,
+   7
+  ],
+  "pp": 0.22689,
+  "fixed": [
+   31,
+   30,
+   50,
+   30,
+   12
+  ],
+  "broken": [
+   42,
+   18,
+   34,
+   20,
+   5
+  ]
+ },
+ "sha": "088d3489665c8b3b81c9d51dde14406c608db87ef65c1d5ab85209ead4dc8a2f"
+}

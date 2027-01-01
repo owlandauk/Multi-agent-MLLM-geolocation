@@ -1,0 +1,7 @@
+{
+  "code": "62e459e3d051abcc9bf9980f4c386ad93a51274eb5494777559241056a2387f7",
+  "main": "Dirichlet predictive, concentration 1 per action. Compare independent VOI, exact random, 3+1 and STOP at zero.",
+  "context": "After observing the independent planner regress on YFCC4k. All sets are exploratory.",
+  "other": "Sensitivity to concentration 0.25, 4 and abstaining on out-of-radius observations.",
+  "previous": "adbda66fda9042a0fb802fcdf70ad3f5bebecd9603e4637cdc167c4e5b1242d1"
+}

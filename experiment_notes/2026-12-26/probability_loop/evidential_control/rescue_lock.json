@@ -1,0 +1,8 @@
+{
+  "code": "4cb6f880cf0c3785d2fcc9c66c52fe6795174de46120aa9686fb1c5118c29980",
+  "comparison": "cca8e5f19f642e86fed94e292d4e47ed9ff85d2d9a993a2b9d16443a9a830cca",
+  "motivation": "Prior stage sometimes omitted X when a distant V correctly signalled a bad anchor.",
+  "primary": "multi_full_0.2_0.9_0.95",
+  "alternative": "coarse_full_0.2_0.9_0.95",
+  "caveat": "All three splits examined. Second round is retrospective."
+}

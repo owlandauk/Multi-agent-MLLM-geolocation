@@ -1,0 +1,7 @@
+{
+  "code": "1352293c7ba14a10397c091af2594ccaf4cdf7e1e0ff4d4317e17e68ccd73144",
+  "comparison": "c28835d75551cd34745b7fa6bcc0eeec85ec17348a920118ef179758cfcea5a5",
+  "motivation": "A binary planner can give the same rankings as confidence. Test a proper ordered-distance loss.",
+  "primary": "full_0.2_0.9_0.95",
+  "status": "Retrospective"
+}
